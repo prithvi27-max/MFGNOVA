@@ -1,0 +1,12 @@
+/* MFGNOVA look for the PO tracker: navy / blue with orange highlights */
+:root{--bg:#F3F6FB;--surface:#FFFFFF;--surface2:#EAF0FA;--fg:#0F1B33;--muted:#5B6B88;--line:#DDE4F0;--accent:#0A6CF0;--accent-ink:#FFFFFF;--accent-soft:#E3EEFF;--info:#0A6CF0;--shadow:0 1px 3px rgba(11,31,77,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1428;--surface:#101D38;--surface2:#162647;--fg:#E8EEFA;--muted:#93A3C4;--line:#25365A;--accent:#4C9BFF;--accent-ink:#04122B;--accent-soft:#14315F}}
+:root[data-theme="dark"]{--bg:#0A1428;--surface:#101D38;--surface2:#162647;--fg:#E8EEFA;--muted:#93A3C4;--line:#25365A;--accent:#4C9BFF;--accent-ink:#04122B;--accent-soft:#14315F}
+.appbar{border-bottom:3px solid #F57C00}
+.brand{background:#0B1F4D;border-bottom:3px solid #F57C00}.brand b{color:#fff}.brand span{color:#9db4e6}
+.brand img.mfg{display:block;height:26px;margin-bottom:10px;background:#fff;border-radius:6px;padding:3px 8px}
+.nav button.on{border-left:3px solid #F57C00}
+@media(min-width:1000px){
+ .drawer{transform:none!important;z-index:25}.scrim:not(.modalscrim){display:none!important}
+ body{padding-left:290px}.appbar [data-act=menu]{display:none}
+}

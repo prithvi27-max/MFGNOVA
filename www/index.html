@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MFGNOVA</title>
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1f4d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4d;--blue:#0a6cf0;--orange:#f57c00;--bg:#f3f6fb;--card:#fff;--ink:#0f1b33;--mut:#5b6b88;--line:#dde4f0;--good:#0a8a4a;--bad:#c62828}
+*{box-sizing:border-box}html,body{margin:0}body{font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}.hide{display:none!important}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.top img{height:30px;background:#fff;border-radius:6px;padding:3px 8px}.top .sp{flex:1}.top .who{font-size:12px;opacity:.85;text-align:right}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.org{background:var(--orange);border-color:var(--orange);color:#fff}.btn.sm{padding:4px 10px;font-size:12px}.btn.dng{color:var(--bad)}
+.top .btn{background:transparent;color:#fff;border-color:#ffffff55}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;border-top:4px solid var(--blue);transition:.15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b1f4d1a}.tile h3{margin:0 0 4px;font-size:16px;color:var(--navy)}.tile p{margin:0;color:var(--mut);font-size:12.5px}
+.tile.soon{opacity:.55;cursor:default;border-top-color:var(--orange)}.tile.soon:hover{transform:none;box-shadow:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+h2{margin:0 0 10px;font-size:18px;color:var(--navy)}h4{margin:0 0 6px}
+.mut{color:var(--mut)}.small{font-size:12px}.chip{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:600;background:#e8eefb;color:var(--navy)}.chip.good{background:#dff5e8;color:var(--good)}.chip.bad{background:#fde5e5;color:var(--bad)}.chip.warn{background:#fff0dc;color:#b25e00}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);flex:1;min-width:150px}
+input,select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+@media(max-width:767px),(pointer:coarse){input,select,textarea{font-size:16px}.btn{min-height:44px}.btn.sm{min-height:40px;padding:8px 12px}}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--mut);font-weight:600}.tw{overflow-x:auto}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#0b1f4d,#0a4fb0);position:relative;overflow:hidden}
+#login .box{background:#fff;border-radius:16px;padding:26px;width:100%;max-width:380px;position:relative;z-index:1;box-shadow:0 20px 50px #0008}
+#login img.lg{width:100%;max-width:260px;display:block;margin:0 auto 14px}#login .fac{position:absolute;right:-60px;bottom:-40px;width:340px;opacity:.16}
+#login form{display:flex;flex-direction:column;gap:10px}
+.err{color:var(--bad);font-size:13px;min-height:18px}.ok{color:var(--good)}
+.lock{text-align:center;padding:50px 16px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:50}
+.ov{position:fixed;inset:0;background:#0b1f4d99;display:flex;align-items:center;justify-content:center;padding:14px;z-index:40}.ov .mb{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto}
+@media print{body>*:not(#ovh){display:none!important}#ovh .ov{position:static;background:none;padding:0;display:block}#ovh .mb{box-shadow:none;max-width:none;max-height:none;padding:0}.noprint{display:none!important}}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.subtabs .btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bill{font-size:13px}.bill h3{margin:0}.bill .hd{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--orange);padding-bottom:10px;margin-bottom:10px}
+</style></head><body>
+<div id="login" class="hide"><img class="fac" src="factory.png" alt="">
+ <div class="box"><img class="lg" src="logo.png" alt="MFGNOVA"><form id="lf"><label class="f">Email<input id="le" type="email" autocomplete="username" required></label><label class="f">Password<input id="lp" type="password" autocomplete="current-password" required></label>
+ <div class="err" id="lerr"></div><button class="btn pri" id="lbtn">Sign in</button><button type="button" class="btn sm" id="lrec">Forgot password</button></form>
+ <div class="small mut" style="margin-top:12px;text-align:center">Accounts are created by your MFGNOVA administrator.</div></div></div>
+<div id="app" class="hide">
+ <div class="top"><img src="logo.png" alt="MFGNOVA"><div class="sp"></div><div class="who" id="who"></div><button class="btn sm" id="out">Sign out</button></div>
+ <div class="wrap"><div class="tabs" id="tabs"></div><div id="view"></div></div></div>
+<div id="ovh"></div><div id="toast" class="hide"></div>
+<script src="config.base.js"></script>
+<script>window.CQ_CONFIG={url:MFG.url,anonKey:MFG.anonKey};</script><script src="api.js"></script>
+<script>
+(function(){
+var A=CQAPI,$=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var ST={sub:'overview',seen:{},bills:[],act:[],af:{},set:{},feat:{},me:null,isSuper:false,mods:[],tab:'home',orgs:[],org:null,team:[],bill:[]};
+var PAGE={quotes:'quote.html?m=quotes#quote',invoices:'quote.html?m=invoices#invoices',po:'tracker.html?m=po#pos',stock:'tracker.html?m=stock#materials',sales:'tracker.html?m=sales#sales'};
+var LV={view:'View only',edit:'Can edit',full:'Full'};
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.add('hide')},2600)}
+function inr(n){return '₹'+Math.round(+n||0).toLocaleString('en-IN')}
+function fnCall(body){return A.token().then(function(t){return fetch(MFG.url+'/functions/v1/admin-users',{method:'POST',headers:{'Content-Type':'application/json',apikey:MFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j})})})}
+function fail(e){toast(e&&e.message?e.message:'Something went wrong')}
+/* ---------- login / boot ---------- */
+function showLogin(msg){$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lerr').textContent=msg||''}
+$('#lf').onsubmit=function(ev){ev.preventDefault();$('#lerr').textContent='';$('#lbtn').disabled=true;
+  A.signIn($('#le').value.trim(),$('#lp').value).then(function(){ST.justLogged=true;return boot()}).catch(function(e){$('#lerr').textContent=e.status===400?'Wrong email or password':(e.message||'Could not sign in')}).then(function(){$('#lbtn').disabled=false})};
+$('#lrec').onclick=function(){var e=$('#le').value.trim();if(!e){$('#lerr').textContent='Type your email first';return}A.recover(e).then(function(){$('#lerr').innerHTML='<span class="ok">Reset link sent to your email.</span>'}).catch(function(x){$('#lerr').textContent=x.message})};
+$('#out').onclick=function(){A.signOut().then(function(){location.reload()})};
+function boot(){
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');$('#view').innerHTML='<div class="mut">Loading…</div>';
+  return Promise.all([A.rpc('is_super').catch(function(){return false}),A.rpc('my_status').catch(function(){return []})]).then(function(r){
+    ST.isSuper=r[0]===true;ST.me=(r[1]&&r[1][0])||null;
+    var jobs=[];
+    if(ST.me)jobs.push(A.rpc('my_modules').then(function(x){ST.mods=x||[]}));
+    if(ST.me&&ST.me.role==='owner')jobs.push(A.rpc('my_billing').then(function(x){ST.bill=x||[]}).catch(function(){}));
+    return Promise.all(jobs)}).then(function(){
+    try{var mm={};ST.mods.forEach(function(m){mm[m.module_key]=m.level});sessionStorage.setItem('mfg.mods',JSON.stringify(mm));sessionStorage.setItem('mfg.feat',JSON.stringify((ST.me&&ST.me.features)||{}));sessionStorage.setItem('mfg.who',JSON.stringify({email:(A.session()||{user:{}}).user.email||''}))}catch(e){}
+    if(ST.justLogged&&ST.me){A.rpc('log_activity',{p_app:'shell',p_action:'login'}).catch(function(){});ST.justLogged=false}
+    var nm=ST.isSuper?'Head admin':(ST.me?ST.me.org_name+' · '+ST.me.role:'');$('#who').innerHTML=esc((A.session()||{user:{}}).user.email||'')+'<br>'+esc(nm);
+    ST.tab=ST.isSuper?'admin':'home';render();if(ST.isSuper)loadOrgs();
+  }).catch(function(e){if(e.status===401)showLogin('Please sign in');else fail(e)});
+}
+/* ---------- render ---------- */
+function tabsHtml(){var T=[];if(ST.me)T.push(['home','Modules']);if(ST.me&&ST.me.role==='owner'){T.push(['team','My team']);T.push(['act','Activity']);T.push(['bill','Billing'])}if(ST.isSuper){T.push(['admin','Customers']);T.push(['aset','Settings'])}
+  return T.map(function(t){return '<button class="btn'+(ST.tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')}
+function render(){$('#tabs').innerHTML=tabsHtml();var v=ST.tab==='home'?vHome():ST.tab==='bill'?vBill():ST.tab==='team'?vTeam():ST.tab==='act'?vAct(ST.act,false):ST.tab==='aset'?vSettings():vAdmin();$('#view').innerHTML=v}
+$('#tabs').onclick=function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-t');if(!t)return;ST.tab=t;ST.org=null;if(t==='team')loadTeam();if(t==='admin')loadOrgs();if(t==='act')loadMyAct();if(t==='bill')loadMyBills();if(t==='aset')loadSettings();render()};
+function lockMsg(){var m=ST.me;if(!m)return ST.isSuper?'':'<div class="card lock"><h2>No organisation</h2><div class="mut">This login is not attached to any organisation. Contact MFGNOVA.</div></div>';
+  if(!m.live)return '<div class="card lock"><h2>Access paused</h2><div class="mut">'+(m.suspended?'This account is suspended.':'The subscription has expired.')+' '+esc(MFG.support)+'</div></div>';return ''}
+function vHome(){
+  var l=lockMsg();if(l)return l;
+  var ALL=[['quotes','Quotation & Shop','Customers, quotations and orders'],['invoices','Invoices & Dues','GST invoices, receipts and payment dues'],['po','PO & Purse','Customer POs, order steps, vendor POs, profit'],['stock','Inventory & Stock','Numbered material register, stock ledger'],['sales','Sales & Reports','Sales register and date-range tables'],['accounts','Accounts','Ledgers, vouchers, GST summary']];
+  var have={};ST.mods.forEach(function(m){have[m.module_key]=m});
+  var h='<h2>Welcome'+(ST.me?', '+esc(ST.me.org_name):'')+'</h2>';
+  if(ST.me&&ST.me.days_left<=7&&ST.me.days_left>=0)h+='<div class="card"><span class="chip warn">Subscription ends in '+ST.me.days_left+' day(s)</span></div>';
+  if(!ST.mods.length)return h+'<div class="card mut">No modules have been given to you yet. Ask your administrator.</div>';
+  return h+'<div class="grid">'+ALL.filter(function(a){return have[a[0]]}).map(function(a){var soon=!PAGE[a[0]];
+    return '<div class="tile'+(soon?' soon':'')+'" data-go="'+a[0]+'"><h3>'+a[1]+'</h3><p>'+a[2]+'</p><div style="margin-top:10px"><span class="chip">'+(LV[have[a[0]].level]||'')+'</span>'+(soon?' <span class="chip warn">Coming soon</span>':'')+'</div></div>'}).join('')+'</div>';
+}
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g){var k=g.getAttribute('data-go');if(PAGE[k])location.href=PAGE[k];else toast('Coming soon')}});
+function vBill(){var b=ST.bill;if(!b.length)return '<div class="card mut">No billing information.</div>';
+  var m=ST.me;return '<h2>Billing</h2><div class="card"><div class="tw"><table><tr><th>Module</th><th class="num">Per month</th></tr>'+b.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="num">'+inr(r.price_month)+'</td></tr>'}).join('')+'<tr><th>Total per month</th><th class="num">'+inr(b[0].total)+'</th></tr></table></div></div><div class="card"><div class="row between"><div>Paid until <b>'+esc(b[0].paid_until)+'</b></div><span class="chip '+(b[0].days_left<0?'bad':b[0].days_left<=7?'warn':'good')+'">'+(b[0].days_left<0?'Expired':b[0].days_left+' day(s) left')+'</span></div><div class="small mut" style="margin-top:8px">Payments are made to MFGNOVA directly. After you pay, your administrator updates the date here. '+esc(MFG.support)+'</div></div>'+billTable(ST.bills,false)}
+/* ---------- owner: my team ---------- */
+function loadTeam(){A.rpc('my_team').then(function(x){ST.team=x||[];if(ST.tab==='team')render()}).catch(fail);if(ST.me)loadSeen(ST.me.org_id)}
+function loadSeen(o){A.rpc('member_last_seen',{p_org:o}).then(function(r){ST.seen={};(r||[]).forEach(function(x){ST.seen[x.user_id]=x.last_sign_in});render()}).catch(function(){})}
+function accessSel(uid,key,cur){return '<select data-acc="'+uid+'|'+key+'"><option value="none"'+(!cur?' selected':'')+'>No access</option>'+['view','edit','full'].map(function(l){return '<option value="'+l+'"'+(cur===l?' selected':'')+'>'+LV[l]+'</option>'}).join('')+'</select>'}
+function teamTable(list,mods){
+  if(!list.length)return '<div class="mut">No people yet.</div>';
+  return '<div class="tw"><table><tr><th>Person</th><th>Role</th>'+mods.map(function(m){return '<th>'+esc(m.name)+'</th>'}).join('')+'<th>Last sign-in</th><th></th></tr>'+list.map(function(p){
+    return '<tr><td><b>'+esc(p.full_name||p.email)+'</b><div class="small mut">'+esc(p.email)+(p.active?'':' · <span class="chip bad">Disabled</span>')+'</div></td><td>'+esc(p.role)+'</td>'+mods.map(function(m){return '<td>'+(p.role==='owner'?'<span class="chip">Full</span>':accessSel(p.user_id,m.module_key,(p.access||{})[m.module_key]))+'</td>'}).join('')+'<td class="small mut">'+(ST.seen[p.user_id]?esc(fmtTs(ST.seen[p.user_id])):'never')+'</td><td style="white-space:nowrap">'+(p.role==='owner'&&!ST.isSuper?'':'<button class="btn sm" data-reset="'+p.user_id+'">Reset password</button> <button class="btn sm '+(p.active?'dng':'')+'" data-toggle="'+p.user_id+'|'+(p.active?'deactivate':'activate')+'">'+(p.active?'Disable':'Enable')+'</button>')+'</td></tr>'}).join('')+'</table></div>'}
+function addPersonForm(orgId,mods,ownerRole){
+  return '<div class="card"><h4>Add a person</h4><div class="row"><label class="f">Name<input id="np_name"></label><label class="f">Email<input id="np_email" type="email"></label><label class="f">Password (min 8)<input id="np_pw" type="text"></label>'+(ownerRole?'<label class="f">Role<select id="np_role"><option value="staff">Staff</option><option value="manager">Manager</option><option value="owner">Owner</option></select></label>':'')+'</div>'+
+   '<div class="small mut" style="margin:8px 0 4px">Access (applies to this person)</div><div class="row">'+mods.map(function(m){return '<label class="f" style="min-width:130px">'+esc(m.name)+'<select data-np="'+m.module_key+'"><option value="none">No access</option><option value="view">View only</option><option value="edit">Can edit</option><option value="full">Full</option></select></label>'}).join('')+'</div>'+
+   '<div class="row" style="margin-top:10px"><button class="btn sm" data-allacc="1">Give full access to all</button><button class="btn pri" data-addp="'+(orgId||'')+'">Create login</button></div></div>'}
+function vTeam(){var l=lockMsg();if(l)return l;return '<h2>My team</h2>'+addPersonForm(null,ST.mods,false)+'<div class="card">'+teamTable(ST.team,ST.mods)+'</div>'}
+/* ---------- head admin ---------- */
+function loadOrgs(){A.rpc('admin_overview').then(function(x){ST.orgs=x||[];if(ST.tab==='admin'&&!ST.org)render()}).catch(fail)}
+function vAdmin(){
+  if(ST.org)return vOrg();
+  var h='<div class="row between"><h2>Customers</h2><button class="btn org" data-newOrg="1">+ New customer</button></div>';
+  if(!ST.orgs.length)return h+'<div class="card mut">No customers yet. Click “New customer”.</div>';
+  return h+'<div class="card"><div class="tw"><table><tr><th>Customer</th><th>Status</th><th>Paid until</th><th class="num">Users</th></tr>'+ST.orgs.map(function(o){return '<tr style="cursor:pointer" data-org="'+o.id+'"><td><b>'+esc(o.name)+'</b></td><td><span class="chip '+(o.live?(o.days_left<=7?'warn':'good'):'bad')+'">'+(o.suspended?'Suspended':o.live?(o.days_left>=0?o.days_left+' d left':'Grace period'):'Expired')+'</span></td><td>'+esc(o.paid_until)+'</td><td class="num">'+o.users+'</td></tr>'}).join('')+'</table></div></div>'}
+function openOrg(id){ST.sub='overview';ST.feat={};ST.act=[];ST.bills=[];ST.af={};ST.org={id:id,mods:[],members:[]};loadSeen(id);var o=ST.orgs.find(function(x){return x.id===id});ST.org.o=o;render();refreshOrg()}
+function refreshOrg(){var id=ST.org.id;Promise.all([A.rpc('admin_org_modules',{p_org:id}),A.rpc('admin_org_members',{p_org:id})]).then(function(r){ST.org.mods=r[0]||[];ST.org.members=r[1]||[];render()}).catch(fail)}
+function vOrg(){
+  var g=ST.org,o=g.o||{},mods=g.mods;
+  var h='<div class="row between"><h2>'+esc(o.name)+'</h2><button class="btn sm" data-back="1">← All customers</button></div>';
+  h+='<div class="subtabs">'+[['overview','Overview'],['bills','Bills'],['activity','Activity'],['custom','Customize']].map(function(t){return '<button class="btn'+(ST.sub===t[0]?' on':'')+'" data-sub="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(ST.sub==='bills')return h+vBills();if(ST.sub==='activity')return h+vAct(ST.act,true);if(ST.sub==='custom')return h+vCustom();
+  h+='<div class="card"><div class="row between"><div>Paid until <b>'+esc(o.paid_until)+'</b> <span class="chip '+(o.live?'good':'bad')+'">'+(o.suspended?'Suspended':o.live?'Active':'Expired')+'</span></div><div class="row"><button class="btn sm pri" data-pay="1">Record payment</button><button class="btn sm" data-ext="1">Extend days</button><button class="btn sm '+(o.suspended?'':'dng')+'" data-susp="'+(o.suspended?0:1)+'">'+(o.suspended?'Unsuspend':'Suspend')+'</button><button class="btn sm dng" data-delorg="1">Delete customer</button></div></div></div>';
+  var total=0;mods.forEach(function(m){if(m.enabled)total+=+m.price_month});
+  h+='<div class="card"><div class="row between"><h4>Modules &amp; price per month</h4><b>'+inr(total)+' / month</b></div><div class="tw"><table><tr><th>On</th><th>Module</th><th class="num">₹ / month</th><th></th></tr>'+mods.map(function(m){return '<tr><td><input type="checkbox" style="width:auto" data-men="'+m.module_key+'"'+(m.enabled?' checked':'')+'></td><td>'+esc(m.name)+'</td><td style="width:130px"><input class="num" inputmode="numeric" data-mpr="'+m.module_key+'" value="'+(+m.price_month)+'"></td><td><button class="btn sm pri" data-msave="'+m.module_key+'">Save</button> <span class="small mut">default '+inr(m.default_price)+'</span></td></tr>'}).join('')+'</table></div><div class="small mut" style="margin-top:6px">Type the new price and click Save.</div></div>';
+  h+=addPersonForm(o.id,mods.filter(function(m){return m.enabled}),true);
+  h+='<div class="card"><h4>People</h4>'+teamTable(g.members,mods.filter(function(m){return m.enabled}))+'</div>';
+  return h}
+function modal(html){$('#ovh').innerHTML='<div class="ov"><div class="mb">'+html+'</div></div>'}
+function closeM(){$('#ovh').innerHTML=''}
+function newOrgForm(){
+  ST.newMods=null;
+  A.rpc('admin_org_modules',{p_org:'00000000-0000-0000-0000-000000000000'}).then(function(m){
+    modal('<h2>New customer</h2><div class="row"><label class="f">Company name<input id="no_name"></label><label class="f">Trial days<input id="no_days" value="14"></label></div><h4 style="margin-top:10px">Owner login</h4><div class="row"><label class="f">Owner name<input id="no_oname"></label><label class="f">Owner email<input id="no_email" type="email"></label><label class="f">Password (min 8)<input id="no_pw"></label></div><h4 style="margin-top:10px">Modules</h4><div class="row">'+m.map(function(x){return '<label class="row" style="min-width:200px"><input type="checkbox" style="width:auto" class="no_m" value="'+x.module_key+'" checked> '+esc(x.name)+' <span class="mut small">'+inr(x.default_price)+'</span></label>'}).join('')+'</div><div id="no_err" class="err"></div><div class="row" style="margin-top:12px"><button class="btn pri" id="no_go">Create customer</button><button class="btn" data-close="1">Cancel</button></div>')}).catch(fail)}
+function createOrg(){
+  var name=$('#no_name').value.trim(),days=+$('#no_days').value||14,em=$('#no_email').value.trim(),pw=$('#no_pw').value,on=$('#no_oname').value.trim(),mods=[].map.call(document.querySelectorAll('.no_m:checked'),function(x){return x.value});
+  if(!name||!em||pw.length<8){$('#no_err').textContent='Enter company name, owner email and a password of 8+ characters';return}
+  $('#no_go').disabled=true;
+  A.rpc('admin_new_org2',{p_name:name,p_trial_days:days,p_modules:mods}).then(function(){return A.rpc('admin_overview')}).then(function(x){ST.orgs=x||[];var o=ST.orgs.find(function(z){return z.name===name});
+    var acc={};mods.forEach(function(k){acc[k]='full'});
+    return fnCall({action:'create',org_id:o.id,email:em,password:pw,full_name:on,role:'owner',access:acc}).then(function(){closeM();toast('Customer created. Share the login with the owner.');openOrg(o.id)})})
+  .catch(function(e){$('#no_err').textContent=e.message;$('#no_go').disabled=false})}
+document.addEventListener('click',function(e){var t=e.target,d=function(a){return t.getAttribute&&t.getAttribute(a)},row=t.closest&&t.closest('[data-org]');
+  if(d('data-msave')){var mk=d('data-msave'),inp=document.querySelector('[data-mpr="'+mk+'"]'),en=document.querySelector('[data-men="'+mk+'"]').checked;A.rpc('admin_set_module',{p_org:ST.org.id,p_module:mk,p_enabled:en,p_price:+inp.value||0}).then(function(){toast('Price saved: '+inr(inp.value));refreshOrg()}).catch(function(x){toast('Could not save: '+(x.message||x))});return}
+  if(d('data-delorg')){modal('<h2>Delete '+esc(ST.org.o.name)+'?</h2><div class="mut">This permanently removes the customer, all its logins and ALL its saved data. It cannot be undone. Type the customer name to confirm.</div><label class="f" style="margin-top:10px">Customer name<input id="dl_n"></label><div class="row" style="margin-top:12px"><button class="btn dng" data-delgo="1">Delete forever</button><button class="btn" data-close="1">Cancel</button></div>');return}
+  if(d('data-delgo')){if($('#dl_n').value.trim()!==ST.org.o.name){toast('Name does not match');return}fnCall({action:'delete_org',org_id:ST.org.id}).then(function(){closeM();toast('Customer deleted');ST.org=null;loadOrgs()}).catch(fail);return}
+  if(d('data-newOrg'))return newOrgForm();if(d('data-close'))return closeM();if(t.id==='no_go')return createOrg();
+  if(row&&!t.closest('button'))return openOrg(row.getAttribute('data-org'));
+  if(d('data-back')){ST.org=null;loadOrgs();render();return}
+  if(d('data-allacc')){document.querySelectorAll('[data-np]').forEach(function(s){s.value='full'});return}
+  if(d('data-addp')!==null&&t.hasAttribute('data-addp')){var oid=d('data-addp')||null,access={};document.querySelectorAll('[data-np]').forEach(function(s){if(s.value!=='none')access[s.getAttribute('data-np')]=s.value});
+    var b={action:'create',org_id:oid,email:$('#np_email').value.trim(),password:$('#np_pw').value,full_name:$('#np_name').value.trim(),role:$('#np_role')?$('#np_role').value:'staff',access:access};t.disabled=true;
+    fnCall(b).then(function(){toast('Login created');if(ST.org)refreshOrg();else loadTeam()}).catch(fail).then(function(){t.disabled=false});return}
+  if(d('data-reset')){var pw=prompt?null:null;modal('<h2>Reset password</h2><label class="f">New password (min 8)<input id="rp_pw"></label><div class="row" style="margin-top:12px"><button class="btn pri" data-rpgo="'+d('data-reset')+'">Set password</button><button class="btn" data-close="1">Cancel</button></div>');return}
+  if(d('data-rpgo')){fnCall({action:'reset_password',user_id:d('data-rpgo'),password:$('#rp_pw').value}).then(function(){closeM();toast('Password changed')}).catch(fail);return}
+  if(d('data-toggle')){var q=d('data-toggle').split('|');fnCall({action:q[1],user_id:q[0]}).then(function(){toast(q[1]==='deactivate'?'Disabled':'Enabled');ST.org?refreshOrg():loadTeam()}).catch(fail);return}
+  if(d('data-pay')){modal('<h2>Record payment</h2><div class="row"><label class="f">Amount ₹<input id="py_a"></label><label class="f">Months paid<input id="py_m" value="1"></label><label class="f">Reference<input id="py_r" placeholder="UPI / cheque no"></label></div><div class="row" style="margin-top:12px"><button class="btn pri" data-pygo="1">Save payment</button><button class="btn" data-close="1">Cancel</button></div>');return}
+  if(d('data-pygo')){A.rpc('admin_record_payment',{p_org:ST.org.id,p_amount:+$('#py_a').value||0,p_months:+$('#py_m').value||1,p_ref:$('#py_r').value||null}).then(function(){closeM();toast('Payment recorded, access extended');return A.rpc('admin_overview')}).then(function(x){ST.orgs=x;ST.org.o=x.find(function(o){return o.id===ST.org.id});render()}).catch(fail);return}
+  if(d('data-ext')){modal('<h2>Extend access</h2><label class="f">Days to add<input id="ex_d" value="7"></label><div class="row" style="margin-top:12px"><button class="btn pri" data-exgo="1">Extend</button><button class="btn" data-close="1">Cancel</button></div>');return}
+  if(d('data-exgo')){A.rpc('admin_extend',{p_org:ST.org.id,p_days:+$('#ex_d').value||0}).then(function(){closeM();toast('Extended');return A.rpc('admin_overview')}).then(function(x){ST.orgs=x;ST.org.o=x.find(function(o){return o.id===ST.org.id});render()}).catch(fail);return}
+  if(t.hasAttribute&&t.hasAttribute('data-susp')){A.rpc('admin_set_suspended',{p_org:ST.org.id,p_value:d('data-susp')==='1'}).then(function(){toast('Updated');return A.rpc('admin_overview')}).then(function(x){ST.orgs=x;ST.org.o=x.find(function(o){return o.id===ST.org.id});render()}).catch(fail);return}
+});
+document.addEventListener('change',function(e){var t=e.target,k;
+  if((k=t.getAttribute('data-acc'))){var q=k.split('|');A.rpc('set_member_access',{p_user:q[0],p_module:q[1],p_level:t.value}).then(function(){toast('Access updated')}).catch(function(x){fail(x);ST.org?refreshOrg():loadTeam()});return}
+  if((k=t.getAttribute('data-men'))){A.rpc('admin_set_module',{p_org:ST.org.id,p_module:k,p_enabled:t.checked,p_price:null}).then(function(){toast(t.checked?'Module on':'Module off');refreshOrg()}).catch(fail);return}
+  if((k=t.getAttribute('data-mpr'))){var en=document.querySelector('[data-men="'+k+'"]').checked;A.rpc('admin_set_module',{p_org:ST.org.id,p_module:k,p_enabled:en,p_price:+t.value||0}).then(function(){toast('Price saved');refreshOrg()}).catch(function(x){toast('Could not save: '+(x.message||x))})}
+});
+
+/* ---------- activity ---------- */
+var AL={login:'Signed in',po_created:'Created PO',po_deleted:'Deleted PO',order_created:'Created order',order_done:'Completed order',order_reopened:'Reopened order',order_deleted:'Deleted order',material_added:'Added material',material_deleted:'Deleted material',document_created:'Created document',invoice_created:'Created invoice',invoice_edited:'Edited invoice',payment_recorded:'Recorded payment',quotation_saved:'Saved quotation'};
+var AP={shell:'MFGNOVA',tracker:'PO & Purse',quote:'Quotation'};
+function fmtTs(t){try{return new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})}catch(e){return t}}
+function loadMyAct(){A.rpc('my_activity',{p_limit:500}).then(function(x){ST.act=x||[];if(ST.tab==='act')render()}).catch(fail)}
+function loadOrgAct(){A.rpc('admin_activity',{p_org:ST.org.id,p_limit:500}).then(function(x){ST.act=x||[];render()}).catch(fail)}
+function vAct(rows,adm){
+  var f=ST.af,em={},ac={};rows.forEach(function(r){em[r.email]=1;ac[r.action]=1});
+  var list=rows.filter(function(r){return (!f.e||r.email===f.e)&&(!f.a||r.action===f.a)});
+  var h='<div class="row between"><h2>Activity</h2><button class="btn sm" data-actrefresh="1">Refresh</button></div><div class="card"><div class="row"><label class="f">Person<select data-af="e"><option value="">Everyone</option>'+Object.keys(em).map(function(k){return '<option value="'+esc(k)+'"'+(f.e===k?' selected':'')+'>'+esc(k)+'</option>'}).join('')+'</select></label><label class="f">Action<select data-af="a"><option value="">All actions</option>'+Object.keys(ac).map(function(k){return '<option value="'+esc(k)+'"'+(f.a===k?' selected':'')+'>'+esc(AL[k]||k)+'</option>'}).join('')+'</select></label></div></div>';
+  if(!list.length)return h+'<div class="card mut">No activity recorded yet. It appears here as people use the modules.</div>';
+  return h+'<div class="card"><div class="tw"><table><tr><th>When</th><th>Person</th><th>Module</th><th>What</th><th>Reference</th></tr>'+list.map(function(r){return '<tr><td style="white-space:nowrap">'+esc(fmtTs(r.at))+'</td><td>'+esc(r.email)+'</td><td>'+esc(AP[r.app]||r.app)+'</td><td>'+esc(AL[r.action]||r.action)+'</td><td>'+esc(r.ref||'')+'</td></tr>'}).join('')+'</table></div><div class="small mut" style="margin-top:6px">Showing the latest '+list.length+' entries. Times are India time.</div></div>'}
+/* ---------- bills ---------- */
+function loadOrgBills(){A.rpc('admin_bills',{p_org:ST.org.id}).then(function(x){ST.bills=x||[];render()}).catch(fail);if(!ST.set.loaded)loadSettings(true)}
+function loadMyBills(){A.rpc('my_bills').then(function(x){ST.bills=x||[];if(ST.tab==='bill')render()}).catch(function(){});A.rpc('my_company').then(function(c){ST.set=c||{};}).catch(function(){})}
+function billTable(b,adm){if(!b.length)return adm?'<div class="card mut">No bills yet. Generate one above, or wait for the automatic bill 3 days before the due date.</div>':'';
+  return '<div class="card"><h4>Bills</h4><div class="tw"><table><tr><th>Bill</th><th>Period</th><th>Due</th><th class="num">Total</th><th>Status</th><th></th></tr>'+b.map(function(x){return '<tr><td><b>'+esc(x.bill_no)+'</b></td><td class="small">'+esc(x.period_from)+' to '+esc(x.period_to)+'</td><td>'+esc(x.due_date)+'</td><td class="num">'+inr(x.total)+'</td><td><span class="chip '+(x.status==='paid'?'good':x.status==='void'?'':'warn')+'">'+esc(x.status)+'</span></td><td style="white-space:nowrap"><button class="btn sm" data-billview="'+x.id+'">View / print</button>'+(adm&&x.status==='unpaid'?' <button class="btn sm pri" data-billpaid="'+x.id+'">Mark paid</button> <button class="btn sm dng" data-billvoid="'+x.id+'">Void</button>':'')+'</td></tr>'}).join('')+'</table></div></div>'}
+function vBills(){
+  var gp=ST.set.gst_pct==null?0:ST.set.gst_pct;
+  return '<div class="card"><h4>Generate a bill</h4><div class="row"><label class="f" style="max-width:140px">Months<input id="bl_m" value="1"></label><label class="f" style="max-width:140px">GST %<input id="bl_g" value="'+esc(gp)+'"></label><button class="btn pri" data-genbill="1">Generate bill</button><button class="btn" data-mailbill="1">Email me this customer\'s bill</button></div><div class="small mut" style="margin-top:6px">The bill is the sum of this customer\'s module prices. A bill is also created and emailed to you automatically 3 days before the due date once reminders are set up (Settings).</div></div>'+billTable(ST.bills,true)}
+function billHtml(b,orgName){var c=ST.set||{};return '<div class="bill"><div class="hd"><div><img src="logo.png" style="height:34px"><div class="small mut" style="margin-top:4px">'+esc(c.company||'MFGNOVA')+'<br>'+esc(c.address||'').replace(/\n/g,'<br>')+(c.gstin?'<br>GSTIN '+esc(c.gstin):'')+'</div></div><div style="text-align:right"><h3>'+(+b.gst>0?'TAX INVOICE':'BILL')+'</h3><div>'+esc(b.bill_no)+'</div><div class="small mut">Issued '+esc(b.issue_date)+'<br>Due <b>'+esc(b.due_date)+'</b></div></div></div><div style="margin-bottom:8px">Bill to: <b>'+esc(orgName)+'</b><br><span class="small mut">Service period '+esc(b.period_from)+' to '+esc(b.period_to)+'</span></div><div class="tw"><table><tr><th>Module</th><th class="num">Per month</th><th class="num">Months</th><th class="num">Amount</th></tr>'+(b.lines||[]).map(function(l){return '<tr><td>'+esc(l.name)+'</td><td class="num">'+inr(l.price_month)+'</td><td class="num">'+l.months+'</td><td class="num">'+inr(l.amount)+'</td></tr>'}).join('')+'<tr><td colspan="3" class="num">Subtotal</td><td class="num">'+inr(b.subtotal)+'</td></tr>'+(+b.gst>0?'<tr><td colspan="3" class="num">GST '+esc(b.gst_pct)+'%</td><td class="num">'+inr(b.gst)+'</td></tr>':'')+'<tr><th colspan="3" class="num">Total</th><th class="num">'+inr(b.total)+'</th></tr></table></div><div class="small" style="margin-top:12px">'+(c.upi?'Pay by UPI: <b>'+esc(c.upi)+'</b><br>':'')+(c.bank?esc(c.bank).replace(/\n/g,'<br>')+'<br>':'')+'Status: <b>'+esc(b.status.toUpperCase())+'</b>'+(b.paid_on?' on '+esc(b.paid_on):'')+'</div></div>'}
+/* ---------- settings ---------- */
+function loadSettings(quiet){A.rpc('admin_get_settings').then(function(x){ST.set=x||{};ST.set.loaded=1;if(!quiet&&ST.tab==='aset')render()}).catch(function(e){if(!quiet)fail(e)})}
+function vSettings(){var c=ST.set||{};function f(id,l,v,ph){return '<label class="f">'+l+'<input id="'+id+'" value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'"></label>'}
+  return '<h2>Settings</h2><div class="card"><h4>Your company (printed on customer bills)</h4><div class="row">'+f('st_co','Company name',c.company,'MFGNOVA')+f('st_gstin','GSTIN',c.gstin)+'</div><div class="row" style="margin-top:8px">'+f('st_addr','Address',c.address)+f('st_upi','UPI ID',c.upi,'name@bank')+'</div><div class="row" style="margin-top:8px">'+f('st_bank','Bank details (one line)',c.bank,'A/c no, IFSC, bank')+f('st_gst','Default GST % on bills',c.gst_pct==null?0:c.gst_pct)+'</div></div>'+
+  '<div class="card"><h4>Bill reminders</h4><div class="row">'+f('st_mail','Email that receives reminders',c.admin_email,'you@example.com')+'</div><div class="small mut" style="margin-top:8px">3 days before a customer\'s due date, MFGNOVA creates the bill and emails it here. Needs a one-time setup (see the setup guide that came with this update).</div><div class="row" style="margin-top:10px"><button class="btn pri" data-saveset="1">Save settings</button><button class="btn" data-remnow="1">Send reminders now</button></div></div>'}
+/* ---------- customize ---------- */
+var TABS={tracker:{t:'PO & Purse / Inventory / Sales',l:[['dash','Dashboard'],['pos','Purchase orders'],['orders','Orders'],['materials','Materials and stock'],['sales','Sales'],['docs','Documents'],['customers','Customers'],['vendors','Vendors'],['rates','Rates'],['setup','Setup']]},quote:{t:'Quotation / Invoices',l:[['quote','Quote'],['quotation','Quotation'],['dashboard','Dashboard'],['customers','Customers'],['orders','Orders'],['invoices','Invoices'],['dues','Payments and dues'],['rates','Rates'],['backup','Backup and restore']]}};
+function loadFeat(){A.rpc('admin_get_features',{p_org:ST.org.id}).then(function(x){ST.feat=x||{};ST.feat.loaded=1;render()}).catch(fail)}
+function vCustom(){var ft=ST.feat||{},hide=ft.hide||{};
+  return '<div class="card"><h4>Customize for '+esc(ST.org.o.name)+'</h4><div class="small mut" style="margin-bottom:8px">Untick a screen to hide it from this customer\'s people. Their data stays safe; you can switch it back on any time. Changes apply the next time they open the module.</div>'+
+  Object.keys(TABS).map(function(k){return '<div style="margin:10px 0"><b>'+TABS[k].t+'</b><div class="row" style="margin-top:6px">'+TABS[k].l.map(function(t){return '<label class="row" style="min-width:170px"><input type="checkbox" style="width:auto" data-ft="'+k+'|'+t[0]+'"'+((hide[k]||[]).indexOf(t[0])<0?' checked':'')+'> '+t[1]+'</label>'}).join('')+'</div></div>'}).join('')+
+  '<label class="row" style="margin-top:12px;align-items:flex-start"><input type="checkbox" style="width:auto;margin-top:3px" id="ft_demo"'+(ft.demo?' checked':'')+'> <span><b>Demo customer</b><br><span class="small mut">Tick this only for your own demo login. It shows sample data and the Load sample data button. Real customers start empty and never get sample data.</span></span></label>'+
+  '<label class="f" style="margin-top:10px">Your private notes (what this customer asked for)<textarea id="ft_note" style="border:1px solid var(--line);border-radius:8px;padding:8px;min-height:70px;font:inherit">'+esc(ft.note||'')+'</textarea></label><div class="row" style="margin-top:10px"><button class="btn pri" data-savefeat="1">Save customization</button></div><div class="small mut" style="margin-top:8px">Need something that is not a screen on/off, such as an extra field, a different document layout or a new report? Write it in the notes. Those are built as custom work for that customer.</div></div>'}
+function fnBill(body){return A.token().then(function(t){return fetch(MFG.url+'/functions/v1/billing-reminders',{method:'POST',headers:{'Content-Type':'application/json',apikey:MFG.anonKey,Authorization:'Bearer '+t},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok||j.error)throw new Error(j.error||('HTTP '+r.status));return j})})})}
+document.addEventListener('click',function(e){var t=e.target,d=function(a){return t.getAttribute&&t.getAttribute(a)};
+  if(d('data-sub')){ST.sub=d('data-sub');ST.af={};render();if(ST.sub==='bills')loadOrgBills();if(ST.sub==='activity')loadOrgAct();if(ST.sub==='custom')loadFeat();return}
+  if(d('data-actrefresh')){ST.org?loadOrgAct():loadMyAct();return}
+  if(d('data-genbill')){var gb=t;gb.disabled=true;A.rpc('admin_generate_bill',{p_org:ST.org.id,p_months:+$('#bl_m').value||1,p_gst:+$('#bl_g').value||0}).then(function(){toast('Bill created');loadOrgBills()}).catch(fail).then(function(){gb.disabled=false});return}
+  if(d('data-billview')){var b=ST.bills.find(function(x){return x.id===d('data-billview')});if(b)modal(billHtml(b,ST.org?ST.org.o.name:(ST.me?ST.me.org_name:''))+'<div class="row noprint" style="margin-top:12px"><button class="btn pri" onclick="window.print()">Print / Save as PDF</button><button class="btn" data-close="1">Close</button></div>');return}
+  if(d('data-billpaid')){modal('<h2>Mark bill as paid</h2><div class="mut small">This also extends the customer\'s paid-until date by the months on the bill.</div><label class="f" style="margin-top:8px">Payment reference<input id="bp_ref" placeholder="UPI / cheque no"></label><div class="row" style="margin-top:12px"><button class="btn pri" data-billpaidgo="'+d('data-billpaid')+'">Mark paid</button><button class="btn" data-close="1">Cancel</button></div>');return}
+  if(d('data-billpaidgo')){A.rpc('admin_mark_bill_paid',{p_bill:d('data-billpaidgo'),p_ref:$('#bp_ref').value||null}).then(function(){closeM();toast('Marked paid, access extended');return A.rpc('admin_overview')}).then(function(x){ST.orgs=x;ST.org.o=x.find(function(o){return o.id===ST.org.id});loadOrgBills()}).catch(fail);return}
+  if(d('data-billvoid')){A.rpc('admin_void_bill',{p_bill:d('data-billvoid')}).then(function(){toast('Bill voided');loadOrgBills()}).catch(fail);return}
+  if(d('data-mailbill')){t.disabled=true;fnBill({org_id:ST.org.id}).then(function(r){toast((r.results||[]).join(' | ')||'Done');loadOrgBills()}).catch(fail).then(function(){t.disabled=false});return}
+  if(d('data-saveset')){var p={company:$('#st_co').value.trim(),gstin:$('#st_gstin').value.trim(),address:$('#st_addr').value.trim(),upi:$('#st_upi').value.trim(),bank:$('#st_bank').value.trim(),gst_pct:+$('#st_gst').value||0,admin_email:$('#st_mail').value.trim()};A.rpc('admin_set_settings',{p:p}).then(function(){p.loaded=1;ST.set=p;toast('Settings saved')}).catch(fail);return}
+  if(d('data-remnow')){t.disabled=true;fnBill({}).then(function(r){modal('<h2>Reminders</h2><div>'+(r.results&&r.results.length?r.results.map(esc).join('<br>'):'Nothing due in the next 3 days.')+'</div><div class="row" style="margin-top:12px"><button class="btn" data-close="1">Close</button></div>')}).catch(fail).then(function(){t.disabled=false});return}
+  if(d('data-savefeat')){var hide={tracker:[],quote:[]};document.querySelectorAll('[data-ft]').forEach(function(c){if(!c.checked){var q=c.getAttribute('data-ft').split('|');hide[q[0]].push(q[1])}});var ft={hide:hide,note:$('#ft_note').value,demo:!!$('#ft_demo').checked};A.rpc('admin_set_features',{p_org:ST.org.id,p:ft}).then(function(){ft.loaded=1;ST.feat=ft;toast('Customization saved')}).catch(fail);return}
+});
+document.addEventListener('change',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-af');if(k){ST.af[k]=t.value;render()}});
+/* ---------- start ---------- */
+if(!A.enabled){showLogin('App is not configured')}
+else if(A.session()){boot()}else showLogin('');
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+</body></html>

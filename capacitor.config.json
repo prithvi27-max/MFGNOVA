@@ -1,0 +1,6 @@
+{
+  "appId": "com.mfgnova.app",
+  "appName": "MFGNOVA",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

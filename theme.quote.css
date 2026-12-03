@@ -1,0 +1,9 @@
+/* MFGNOVA look for the Quotation / Invoice desk */
+:root{--bg:#F3F6FB;--surface:#FFFFFF;--field:#EEF3FB;--ink:#0F1B33;--muted:#5B6B88;--line:#DDE4F0;--accent:#0A6CF0;--on-accent:#FFFFFF;--head:#0B1F4D;--c1:#0A6CF0;--c2:#12A6A0;--c3:#F57C00;--c4:#6D5BD0;--c5:#8A99B5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1428;--surface:#101D38;--field:#162647;--ink:#E8EEFA;--muted:#93A3C4;--line:#25365A;--accent:#4C9BFF;--on-accent:#04122B;--head:#BBD0F5}}
+:root[data-theme="dark"]{--bg:#0A1428;--surface:#101D38;--field:#162647;--ink:#E8EEFA;--muted:#93A3C4;--line:#25365A;--accent:#4C9BFF;--on-accent:#04122B;--head:#BBD0F5}
+.appbar{border-bottom:3px solid #F57C00}
+@media(min-width:1100px){
+ .drawer{transform:none!important;visibility:visible!important;z-index:25}.scrim{display:none!important}
+ body{padding-left:320px}.menu,.drawer .x{display:none}
+}

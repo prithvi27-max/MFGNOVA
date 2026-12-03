@@ -1,0 +1,47 @@
+{
+  "name": "mfgnova",
+  "version": "1.0.0",
+  "description": "MFGNOVA - Manufacturing, reimagined",
+  "main": "electron/main.js",
+  "author": "MFGNOVA",
+  "scripts": {
+    "serve": "npx serve www",
+    "win": "electron .",
+    "win:build": "electron-builder --win nsis",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android"
+  },
+  "build": {
+    "appId": "com.mfgnova.app",
+    "productName": "MFGNOVA",
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "shortcutName": "MFGNOVA"
+    },
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
